@@ -30,11 +30,11 @@ class PizzaTypeHandler(Handler):
         return state in {None, WAITING_FOR_PIZZA_TYPE, FINISHED}
 
     def handle(
-            self,
-            update: dict[str, Any],
-            state: str | None,
-            messenger: Messenger,
-            storage: Storage,
+        self,
+        update: dict[str, Any],
+        state: str | None,
+        messenger: Messenger,
+        storage: Storage,
     ) -> HandlerStatus:
         user_id = telegram_user_id(update)
         target_chat = chat_id(update)

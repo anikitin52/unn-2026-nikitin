@@ -18,11 +18,11 @@ class EnsureUserHandler(Handler):
         return telegram_user(update) is not None
 
     def handle(
-            self,
-            update: dict[str, Any],
-            _state: str | None,
-            _messenger: Messenger,
-            storage: Storage,
+        self,
+        update: dict[str, Any],
+        _state: str | None,
+        _messenger: Messenger,
+        storage: Storage,
     ) -> HandlerStatus:
         user_id, first_name, last_name, username = _profile(update)
         now = self._clock.now()

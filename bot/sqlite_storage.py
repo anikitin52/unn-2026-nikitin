@@ -39,15 +39,15 @@ class SqliteStorage(Storage):
         return _user_from_row(row)
 
     def create_user(
-            self,
-            telegram_user_id: int,
-            telegram_first_name: str,
-            telegram_last_name: str | None,
-            telegram_username: str | None,
-            created_at: int,
-            updated_at: int,
-            state: str,
-            order: dict[str, str],
+        self,
+        telegram_user_id: int,
+        telegram_first_name: str,
+        telegram_last_name: str | None,
+        telegram_username: str | None,
+        created_at: int,
+        updated_at: int,
+        state: str,
+        order: dict[str, str],
     ) -> User:
         self._connection.execute(
             """
@@ -74,12 +74,12 @@ class SqliteStorage(Storage):
         return user
 
     def update_profile(
-            self,
-            telegram_user_id: int,
-            telegram_first_name: str,
-            telegram_last_name: str | None,
-            telegram_username: str | None,
-            updated_at: int,
+        self,
+        telegram_user_id: int,
+        telegram_first_name: str,
+        telegram_last_name: str | None,
+        telegram_username: str | None,
+        updated_at: int,
     ) -> None:
         self._connection.execute(
             """
@@ -101,11 +101,11 @@ class SqliteStorage(Storage):
         self._connection.commit()
 
     def save_order(
-            self,
-            telegram_user_id: int,
-            state: str,
-            order: dict[str, str],
-            updated_at: int,
+        self,
+        telegram_user_id: int,
+        state: str,
+        order: dict[str, str],
+        updated_at: int,
     ) -> None:
         self._connection.execute(
             """
@@ -147,6 +147,7 @@ def _user_from_row(row: sqlite3.Row) -> User:
 
 
 # Преобразуют sqlite3.Row в User
+
 
 def _cell(row: sqlite3.Row, name: str) -> object:
     return row[name]

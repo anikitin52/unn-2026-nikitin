@@ -18,10 +18,10 @@ class Handler(ABC):
 
     @abstractmethod
     def handle(
-            self,
-            update: dict[str, Any],
-            state: str | None,
-            messenger: Messenger,
-            storage: Storage,
+        self,
+        update: dict[str, Any],
+        state: str | None,
+        messenger: Messenger,
+        storage: Storage,
     ) -> HandlerStatus:
         pass

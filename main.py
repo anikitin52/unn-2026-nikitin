@@ -1,4 +1,3 @@
-
 import logging
 import os
 
@@ -10,7 +9,6 @@ from bot.handlers import get_handlers
 from bot.long_polling import start_long_polling
 from bot.sqlite_storage import SqliteStorage
 from bot.telegram_messenger import TelegramMessenger
-
 
 logger = logging.getLogger(__name__)
 

@@ -25,11 +25,11 @@ class PizzaSizeHandler(Handler):
         return state == WAITING_FOR_PIZZA_SIZE and telegram_user(update) is not None
 
     def handle(
-            self,
-            update: dict[str, Any],
-            _state: str | None,
-            messenger: Messenger,
-            storage: Storage,
+        self,
+        update: dict[str, Any],
+        _state: str | None,
+        messenger: Messenger,
+        storage: Storage,
     ) -> HandlerStatus:
         user_id = telegram_user_id(update)
         target_chat = chat_id(update)
