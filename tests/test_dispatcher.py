@@ -1,13 +1,6 @@
 import unittest
 from typing import Any
 
-from fake import Fake
-
-from bot.dispatcher import Dispatcher
-from bot.handlers.message_sticker import MessageStickerHandler
-from bot.handlers.message_text import MessageTextHandler
-from bot.messenger import Messenger
-
 
 class DispatcherRoutingTest(unittest.TestCase):
     def setUp(self) -> None:
@@ -16,15 +9,6 @@ class DispatcherRoutingTest(unittest.TestCase):
 
         def fake_send_message(**params):
             self.sent_messages.append(params)
-
-        def fake_send_sticker(**params):
-            self.sent_stickers.append(params)
-
-        messenger: Messenger = Fake(
-            {"send_message": fake_send_message, "send_sticker": fake_send_sticker}
-        )
-        self.dispatcher = Dispatcher(messenger)
-        self.dispatcher.add_handlers(MessageTextHandler(), MessageStickerHandler())
 
     def test_text_goes_to_text_handler(self) -> None:
         update = {"update_id": 1, "message": {"chat": {"id": 42}, "text": "Hello"}}
