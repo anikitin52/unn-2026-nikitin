@@ -52,13 +52,8 @@ def main() -> None:
     )
 
     # Создание dispatcher-а и добавление handler-ов
-    dispatcher = Dispatcher(messenger)
-    dispatcher.add_handlers(
-        *get_handlers(
-            clock=clock,
-            storage=storage,
-        )
-    )
+    dispatcher = Dispatcher(messenger, storage)
+    dispatcher.add_handlers(*get_handlers(clock))
 
     logger.info("Бот запущен")
 
