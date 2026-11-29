@@ -1,5 +1,6 @@
 FROM python:3.14-alpine
 WORKDIR /app
+COPY main.py .
 COPY bot/ bot/
 COPY migrations/ migrations/
 ENV DATABASE_PATH=/data/database.sqlite
