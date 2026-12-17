@@ -1,5 +1,6 @@
 import logging
 import operator
+from collections.abc import Sequence
 
 from aiogram import Router
 from magic_filter import MagicFilter
@@ -78,7 +79,7 @@ def log_handlers(router: Router, indent: int = 0) -> None:
         log_handlers(child, indent + 1)
 
 
-def _describe_filters(filters: list[object] | None) -> str:
+def _describe_filters(filters: Sequence[object] | None) -> str:
     if not filters:
         return ""
     return ", ".join(_describe_filter(item) for item in filters)
