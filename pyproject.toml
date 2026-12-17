@@ -3,6 +3,8 @@ name = "unn-2026-nikitin-bot"
 version = "1.0.0"
 requires-python = ">=3.14"
 dependencies = [
+    "aiogram>=3.34.0",
+    "magic-filter>=1.0.12",
     "python-dotenv",
 ]
 

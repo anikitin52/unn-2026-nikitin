@@ -1,68 +1,54 @@
+import asyncio
 import logging
 import os
 
+from aiogram import Bot, Dispatcher
+from aiogram.client.default import DefaultBotProperties
+from aiogram.client.session.aiohttp import AiohttpSession
+from aiogram.client.telegram import TelegramAPIServer
+from aiogram.fsm.storage.memory import MemoryStorage, SimpleEventIsolation
+from aiogram.utils.backoff import BackoffConfig
 from dotenv import load_dotenv
 
-from bot.clock import SystemClock
-from bot.dispatcher import Dispatcher
-from bot.handlers import get_handlers
-from bot.long_polling import start_long_polling
-from bot.sqlite_storage import SqliteStorage
-from bot.telegram_messenger import TelegramMessenger
-
-logger = logging.getLogger(__name__)
-
-load_dotenv()
+from bot.handlers import get_routers
+from bot.log_handlers import log_handlers
 
 
-def main() -> None:
-    logging.basicConfig(level=logging.INFO)
+async def main() -> None:
+    """Собрать Bot и Dispatcher и запустить long polling."""
+    load_dotenv()
 
-    # Получение настроек из переменных окружения
-    token = os.getenv("TELEGRAM_TOKEN")
-    if not token:
-        raise RuntimeError("TELEGRAM_TOKEN не задан")
-
-    base_url = os.getenv(
-        "TELEGRAM_BASE_URL",
-        "https://api.telegram.org",
+    session = AiohttpSession(
+        api=TelegramAPIServer.from_base(os.environ["TELEGRAM_BASE_URL"]),
+        timeout=60.0,
+        limit=100,
     )
-
-    database_path = os.getenv(
-        "SQLITE_PATH",
-        "data/bot.db",
+    bot = Bot(
+        token=os.environ["TELEGRAM_TOKEN"],
+        session=session,
+        default=DefaultBotProperties(),
     )
-
-    migrations_dir = os.getenv(
-        "MIGRATIONS_DIR",
-        "migrations",
+    dispatcher = Dispatcher(
+        storage=MemoryStorage(),
+        events_isolation=SimpleEventIsolation(),
     )
-
-    # Создание основных компонентов
-    messenger = TelegramMessenger(
-        token=token,
-        base_url=base_url,
+    dispatcher.include_routers(*get_routers())
+    log_handlers(dispatcher)
+    await dispatcher.start_polling(
+        bot,
+        polling_timeout=10,
+        handle_as_tasks=True,
+        backoff_config=BackoffConfig(
+            min_delay=1.0, max_delay=5.0, factor=1.3, jitter=0.1
+        ),
+        allowed_updates=dispatcher.resolve_used_update_types(),
+        handle_signals=True,
+        close_bot_session=True,
+        tasks_concurrency_limit=None,
+        tasks_shutdown_timeout=None,
     )
-
-    clock = SystemClock()
-
-    storage = SqliteStorage(
-        path=database_path,
-        migrations_dir=migrations_dir,
-    )
-
-    # Создание dispatcher-а и добавление handler-ов
-    dispatcher = Dispatcher(messenger, storage)
-    dispatcher.add_handlers(*get_handlers(clock))
-
-    logger.info("Бот запущен")
-
-    # Запуск long-polling
-    try:
-        start_long_polling(dispatcher, messenger)
-    except KeyboardInterrupt:
-        logger.info("Bye!")
 
 
 if __name__ == "__main__":
-    main()
+    logging.basicConfig(level=logging.DEBUG)
+    asyncio.run(main())
