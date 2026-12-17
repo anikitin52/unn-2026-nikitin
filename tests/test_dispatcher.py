@@ -5,6 +5,15 @@ import unittest
 from pathlib import Path
 from typing import Any
 
+from bot.clock import Clock
+from bot.dispatcher import Dispatcher
+from bot.handlers.ensure_user import EnsureUserHandler
+from bot.handlers.pizza_drink import PizzaDrinkHandler
+from bot.handlers.pizza_size import PizzaSizeHandler
+from bot.handlers.pizza_type import PizzaTypeHandler
+from bot.handlers.update_logger import UpdateLoggerHandler
+from bot.messenger import Messenger
+from bot.sqlite_storage import SqliteStorage
 from fake import Fake
 
 from bot.catalog import (
@@ -13,16 +22,7 @@ from bot.catalog import (
     WAITING_FOR_PIZZA_SIZE,
     WAITING_FOR_PIZZA_TYPE,
 )
-from bot.clock import Clock
-from bot.dispatcher import Dispatcher
 from bot.handlers import get_handlers
-from bot.handlers.ensure_user import EnsureUserHandler
-from bot.handlers.pizza_drink import PizzaDrinkHandler
-from bot.handlers.pizza_size import PizzaSizeHandler
-from bot.handlers.pizza_type import PizzaTypeHandler
-from bot.handlers.update_logger import UpdateLoggerHandler
-from bot.messenger import Messenger
-from bot.sqlite_storage import SqliteStorage
 
 MIGRATIONS = str(Path(__file__).resolve().parents[1] / "migrations")
 USER = {"id": 7, "first_name": "Ivan", "last_name": "Petrov", "username": "ivan"}

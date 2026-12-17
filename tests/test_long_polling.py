@@ -1,10 +1,9 @@
 import unittest
 
-from fake import Fake
-
 from bot.dispatcher import Dispatcher
 from bot.long_polling import poll_once
 from bot.messenger import Messenger
+from fake import Fake
 
 
 class PollOnceTest(unittest.TestCase):
