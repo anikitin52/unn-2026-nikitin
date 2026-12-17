@@ -26,7 +26,7 @@ from magic_filter.util import (
 
 logger = logging.getLogger(__name__)
 
-_SYMBOLS = {
+_SYMBOLS: dict[object, str] = {
     operator.eq: "==",
     operator.ne: "!=",
     operator.lt: "<",
@@ -52,7 +52,7 @@ _SYMBOLS = {
     or_op: "|",
 }
 
-_METHODS = {
+_METHODS: dict[object, str] = {
     contains_op: "contains",
     not_contains_op: "not_contains",
     in_op: "in_",
@@ -78,7 +78,7 @@ def log_handlers(router: Router, indent: int = 0) -> None:
         log_handlers(child, indent + 1)
 
 
-def _describe_filters(filters: list | None) -> str:
+def _describe_filters(filters: list[object] | None) -> str:
     if not filters:
         return ""
     return ", ".join(_describe_filter(item) for item in filters)
@@ -159,7 +159,11 @@ def _apply_function(expr: str, operation: FunctionOperation) -> str:
 
 
 def _symbol(function: object) -> str:
-    return _SYMBOLS.get(function, getattr(function, "__name__", repr(function)))
+    symbol = _SYMBOLS.get(function)
+    if symbol is not None:
+        return symbol
+    name = getattr(function, "__name__", None)
+    return name if isinstance(name, str) else repr(function)
 
 
 def _value(value: object) -> str:
@@ -171,7 +175,7 @@ def _value(value: object) -> str:
     return repr(value)
 
 
-def _args(args: tuple, kwargs: dict) -> str:
+def _args(args: tuple[object, ...], kwargs: dict[str, object]) -> str:
     parts = [_value(arg) for arg in args]
     parts.extend(f"{key}={_value(item)}" for key, item in kwargs.items())
     return ", ".join(parts)

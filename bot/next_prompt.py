@@ -1,7 +1,7 @@
 import asyncio
 import contextlib
 
-from aiogram.types import CallbackQuery, InlineKeyboardMarkup
+from aiogram.types import CallbackQuery, InlineKeyboardMarkup, Message
 
 
 async def next_prompt(
@@ -16,6 +16,9 @@ async def next_prompt(
     """
     message = callback.message
     bot = callback.bot
+    if not isinstance(message, Message) or bot is None:
+        await callback.answer()
+        return
 
     async def delete_message() -> None:
         with contextlib.suppress(Exception):
