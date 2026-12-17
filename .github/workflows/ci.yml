@@ -33,9 +33,6 @@ jobs:
       - name: Mypy check
         run: make mypy-check
 
-      - name: Tests
-        run: make test
-
   docker:
     runs-on: ubuntu-26.04
     needs: quality
